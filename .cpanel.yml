@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export SITE_ROOT="$HOME/public_html/wikansaranaglobal.site"
+    - if [ ! -d "$SITE_ROOT" ]; then export SITE_ROOT="$HOME/public_html"; fi
+    # 1. Deploy standalone HTML/CSS/JS quiz to /belajarpas-kuis/
+    - /bin/mkdir -p "$SITE_ROOT/belajarpas-kuis"
+    - /bin/cp -R belajarpas-kuis/* "$SITE_ROOT/belajarpas-kuis/"
+    # 2. If WordPress is installed at SITE_ROOT, also deploy the BelajarPas WP plugin safely
+    - if [ -d "$SITE_ROOT/wp-content/plugins" ]; then /bin/mkdir -p "$SITE_ROOT/wp-content/plugins/belajarpas-kuis" && /bin/cp -R wp-content/plugins/belajarpas-kuis/* "$SITE_ROOT/wp-content/plugins/belajarpas-kuis/"; fi
